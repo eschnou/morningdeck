@@ -1,0 +1,77 @@
+# Dependency Upgrade - Implementation Tasks
+
+Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (frontend) can run in parallel after Phase 1.
+
+## Phase 0: JWT secret (ship on its own, first)
+
+- [ ] Read `spring.security.jwt.secret` from `${JWT_SECRET}`, with no default
+- [ ] Fail startup with a clear message when it is missing
+- [ ] Add `JWT_SECRET` to both self-host compose files and `.env.selfhost.example`, with a generation command
+- [ ] Release note: new required variable, users must log in again
+
+## Phase 1: Trustworthy baseline
+
+- [ ] Replace the `spring-cloud-aws` BOM with `spring-cloud-aws-dependencies`
+- [ ] Bump Testcontainers to 1.21.4
+- [ ] Remove unused Maven dependencies and both extra repositories
+- [ ] Remove unused npm packages, unused UI components, `bun.lockb` and the root `Dockerfile`
+- [ ] Fix adding a source from `/sources`: `AddSourceDialog` sends no `briefingId` there and the backend rejects it. Let the user pick a brief. This is also the one type error
+- [ ] Fix the 4 lint errors
+- [ ] Add a `typecheck` script to `frontend/package.json`
+- [ ] Add a CI workflow: `mvn verify`, plus frontend lint, typecheck and build
+- [ ] **Gate:** 353 backend tests pass locally and in CI
+
+## Phase 2: Spring Boot 3.5 (stepping stone, do not release)
+
+- [ ] Boot 3.5.16, Spring AI 1.1.8, Spring Cloud AWS 3.4.2, springdoc 2.8.17
+- [ ] Drop version pins that Boot manages (`httpclient5`, `awaitility`, `jakarta.mail`, AWS SDK and Testcontainers BOMs)
+- [ ] Bump `jsoup`, `rome`, `wiremock`
+- [ ] Fix `shouldHardDeleteDayBrief`; keep GreenMail at 2.0.1 or trust its certificate in the test
+- [ ] Replace `logback-spring.xml` with built-in structured logging
+- [ ] Review deprecation warnings: they become errors in Phase 3
+- [ ] **Gate:** all tests pass and logs appear in both formats
+
+## Phase 3: Spring Boot 4.2
+
+- [ ] Boot 4.2.1, Spring AI 2.1.1, Spring Cloud AWS 4.2.2, springdoc 3.3.1, Testcontainers 2
+- [ ] Add the Flyway, Jackson 2 and webmvc-test starters
+- [ ] Apply the code changes listed in `design.md`
+- [ ] Normalise `OPENAI_BASE_URL`, with a unit test for all four documented providers
+- [ ] jjwt 0.13.0 and meilisearch-java 0.22.2
+- [ ] Compare JSON responses with the previous version, especially dates and nulls
+- [ ] **Gate:** all tests pass
+- [ ] **Gate:** start from an empty database and from a copy of an existing one
+- [ ] **Gate:** one real enrichment call, and SES, SQS and S3 checked in AWS
+
+## Phase 4: Frontend security updates
+
+- [ ] In-range updates (`npm update`)
+- [ ] Vite 8 with `@vitejs/plugin-react-swc` 4
+- [ ] React Router 7
+- [ ] Zod 4: replace `error.errors` with `error.issues` in 7 files
+- [ ] Remove `lovable-tagger` if Lovable is no longer used
+- [ ] Add a small Playwright smoke test: login, create brief, add source, read item, settings
+- [ ] **Gate:** no high or critical `npm audit` findings, and the smoke test passes
+
+## Phase 5: React 19
+
+- [ ] React 19 with matching type packages
+- [ ] `next-themes` 0.4 and `sonner` 2
+- [ ] Remaining small majors: `date-fns` 4, `lucide-react` 1, `tailwind-merge` stays on 2.x until Tailwind 4
+- [ ] `framer-motion` 15, with a visual check of the landing page
+- [ ] **Gate:** smoke test passes, plus a manual check of dialogs, drag-and-drop and toasts
+
+## Phase 6: Images, automation and docs
+
+- [ ] Node 26 in `frontend/Dockerfile`; pin the nginx version
+- [ ] Update GitHub Actions versions
+- [ ] Enable Dependabot or Renovate for Maven, npm, Docker and Actions, with minor updates grouped
+- [ ] Build both images and test the self-host compose file with an existing `.env`
+- [ ] Update version mentions in `README.md`, `documentation/` and the `CLAUDE.md` files, and correct the claim that tests use H2 (they use Testcontainers)
+- [ ] Publish a new version, then move `latest`
+
+## Follow-ups (separate specs)
+
+- [ ] Native Jackson 3, replacing `jackson-module-jsonSchema`
+- [ ] `RestTemplate` to `RestClient`
+- [ ] Tailwind 4, TypeScript 7, ESLint 10
