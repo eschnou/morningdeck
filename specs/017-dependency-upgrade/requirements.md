@@ -47,4 +47,4 @@ Boot 3.5 (EOL 2026-06-30) and 4.0 (EOL 2026-12-31) are not valid destinations. 3
 
 ## Out of scope
 
-Deferred because none is needed for support or security, and each is a migration of its own: Tailwind 4, TypeScript 7, ESLint 10, Java 25, PostgreSQL 18+, native Jackson 3, `RestTemplate` to `RestClient`, and upgrades to `video/`.
+Deferred because none is needed for support or security, and each is a migration of its own: Tailwind 4, TypeScript 7, Java 25, PostgreSQL 18+, native Jackson 3, `RestTemplate` to `RestClient`, and upgrades to `video/`.

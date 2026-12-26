@@ -70,7 +70,7 @@ How to contribute to the codebase.
 
 ### Frontend
 
-- React 18 + TypeScript
+- React 19 + TypeScript
 - Vite
 - Tailwind CSS
 - shadcn/ui

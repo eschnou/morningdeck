@@ -1,4 +1,5 @@
-import { Mail, Github, Linkedin } from "lucide-react";
+import { Mail } from "lucide-react";
+import { Github, Linkedin } from "@/components/shared/BrandIcons";
 
 const DiscordIcon = ({ className }: { className?: string }) => (
   <svg

@@ -58,11 +58,12 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 ## Phase 5: React 19
 
-- [ ] React 19 with matching type packages
-- [ ] `next-themes` 0.4 and `sonner` 2
-- [ ] Remaining small majors: `date-fns` 4, `lucide-react` 1, `tailwind-merge` stays on 2.x until Tailwind 4
-- [ ] `framer-motion` 15, with a visual check of the landing page
-- [ ] **Gate:** smoke test passes, plus a manual check of dialogs, drag-and-drop and toasts
+- [x] React 19 with matching type packages
+- [x] `next-themes` and `sonner`: removed in Phase 1, the Sonner toaster was never used
+- [x] Remaining small majors: `date-fns` 4, `lucide-react` 1, `tailwind-merge` stays on 2.x until Tailwind 4
+- [x] ESLint 10 (9 is out of support), without the new React Compiler rules
+- [x] `framer-motion` 15, with a visual check of the landing page
+- [x] **Gate:** smoke test passes, and screenshots of 14 screens match the previous version
 
 ## Phase 6: Images, automation and docs
 
@@ -77,4 +78,5 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 - [ ] Native Jackson 3, replacing `jackson-module-jsonSchema`
 - [ ] `RestTemplate` to `RestClient`
-- [ ] Tailwind 4, TypeScript 7, ESLint 10
+- [ ] Tailwind 4 and TypeScript 7
+- [ ] Enable the React Compiler lint rules (18 findings today)

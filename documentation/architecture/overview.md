@@ -185,7 +185,7 @@ Service/Repository (persist results)
 
 | Component | Technology |
 |-----------|------------|
-| Framework | React 18 |
+| Framework | React 19 |
 | Language | TypeScript |
 | Build | Vite |
 | Styling | Tailwind CSS |

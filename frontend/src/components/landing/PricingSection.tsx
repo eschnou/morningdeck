@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Check, Zap, Building2, Github } from "lucide-react";
+import { Check, Zap, Building2 } from "lucide-react";
+import { Github } from "@/components/shared/BrandIcons";
 
 const plans = [
   {
