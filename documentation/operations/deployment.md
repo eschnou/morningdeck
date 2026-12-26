@@ -136,6 +136,10 @@ Recommended AWS architecture:
 
 ## Upgrade Notes
 
+### After 1.1.0: log fields
+
+Logs stay JSON with the same `timestamp`, `level`, `thread`, `logger`, `message` and `exception` fields. Request context fields moved from a nested `mdc` object to the top level, and `context` is gone.
+
 ### After 1.1.0: `JWT_SECRET` is required
 
 Earlier versions documented `JWT_SECRET` but did not read it, and signed login tokens with a default key that is public. The application now refuses to start without a unique key.

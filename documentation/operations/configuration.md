@@ -321,6 +321,18 @@ spring.servlet.multipart.max-request-size=10MB
 
 ## Logging Configuration
 
+The application logs to the console as JSON, one object per line, using Spring Boot structured logging. Request context (`requestId`, `path`, `method`, `username`) appears as top-level fields.
+
+For plain text, for example in `application-local.properties`:
+
+```properties
+logging.structured.format.console=
+```
+
+The former `logging.format` property is no longer read.
+
+### Log Levels
+
 ```properties
 # Root level
 logging.level.root=INFO

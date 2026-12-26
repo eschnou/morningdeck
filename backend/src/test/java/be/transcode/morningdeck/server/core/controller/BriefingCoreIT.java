@@ -845,6 +845,10 @@ class BriefingCoreIT {
             UUID briefId = brief.getId();
             UUID sourceId = source.getId();
 
+            // Reload from the database, as a real request would
+            entityManager.flush();
+            entityManager.clear();
+
             mockMvc.perform(delete(BRIEFS_URL + "/" + briefId)
                             .header("Authorization", "Bearer " + authToken))
                     .andExpect(status().isNoContent());

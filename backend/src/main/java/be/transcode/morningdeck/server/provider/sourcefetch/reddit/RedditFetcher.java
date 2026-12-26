@@ -179,7 +179,7 @@ public class RedditFetcher implements SourceFetcher {
         String accessToken = getValidAccessToken();
 
         String url = UriComponentsBuilder
-                .fromHttpUrl(REDDIT_OAUTH_URL + "/r/" + subreddit + "/" + sort)
+                .fromUriString(REDDIT_OAUTH_URL + "/r/" + subreddit + "/" + sort)
                 .queryParam("limit", limit)
                 .build()
                 .toUriString();

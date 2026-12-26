@@ -350,7 +350,7 @@ public class SpringAiService implements AiService {
             }
 
             // Recurse into all child nodes
-            node.fields().forEachRemaining(entry -> addAdditionalPropertiesFalse(entry.getValue(), nullableFields));
+            node.properties().forEach(entry -> addAdditionalPropertiesFalse(entry.getValue(), nullableFields));
         } else if (node.isArray()) {
             node.forEach(child -> addAdditionalPropertiesFalse(child, nullableFields));
         }

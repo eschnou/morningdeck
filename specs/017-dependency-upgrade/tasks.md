@@ -24,13 +24,13 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 ## Phase 2: Spring Boot 3.5 (stepping stone, do not release)
 
-- [ ] Boot 3.5.16, Spring AI 1.1.8, Spring Cloud AWS 3.4.2, springdoc 2.8.17
-- [ ] Drop version pins that Boot manages (`httpclient5`, `awaitility`, `jakarta.mail`, AWS SDK and Testcontainers BOMs)
-- [ ] Bump `jsoup`, `rome`, `wiremock`
-- [ ] Fix `shouldHardDeleteDayBrief`; keep GreenMail at 2.0.1 or trust its certificate in the test
-- [ ] Replace `logback-spring.xml` with built-in structured logging
-- [ ] Review deprecation warnings: they become errors in Phase 3
-- [ ] **Gate:** all tests pass and logs appear in both formats
+- [x] Boot 3.5.16, Spring AI 1.1.8, Spring Cloud AWS 3.4.2, springdoc 2.8.17
+- [x] Drop version pins that Boot manages (`httpclient5`, `awaitility`, `jakarta.mail`, AWS SDK and Testcontainers BOMs)
+- [x] Bump `jsoup`, `rome`, `wiremock`
+- [x] Fix `shouldHardDeleteDayBrief`; keep GreenMail at 2.0.1
+- [x] Replace `logback-spring.xml` with built-in structured logging
+- [x] Review deprecation warnings: they become errors in Phase 3
+- [x] **Gate:** all tests pass and logs appear in both formats
 
 ## Phase 3: Spring Boot 4.2
 

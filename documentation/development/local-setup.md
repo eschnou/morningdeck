@@ -75,8 +75,11 @@ Create `backend/src/main/resources/application-local.properties` overrides:
 # OpenAI API key (required for AI processing)
 spring.ai.openai.api-key=sk-your-key-here
 
-# JWT secret (any base64 string for local dev)
-spring.security.jwt.secret=bXlzZWNyZXRrZXlmb3Jsb2NhbGRldmVsb3BtZW50
+# Plain text logs instead of JSON
+logging.structured.format.console=
+
+# JWT secret, required. Generate with: openssl rand -base64 32
+spring.security.jwt.secret=your-generated-key
 ```
 
 ### 4. Start Backend
