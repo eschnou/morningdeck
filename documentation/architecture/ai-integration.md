@@ -264,7 +264,7 @@ Database indexes on `user_id`, `feature_key`, and `created_at` enable efficient 
 
 ```properties
 spring.ai.openai.chat.enabled=true
-spring.ai.openai.chat.options.model=gpt-5-nano
+spring.ai.openai.chat.model=gpt-5-nano
 spring.ai.openai.api-key=${OPENAI_API_KEY}
 application.ai.provider=openai
 ```
@@ -274,7 +274,7 @@ application.ai.provider=openai
 ```properties
 application.ai.provider=openai
 spring.ai.openai.chat.enabled=true
-spring.ai.openai.chat.options.model=openai/gpt-oss-120b
+spring.ai.openai.chat.model=openai/gpt-oss-120b
 spring.ai.openai.api-key=<groq-api-key>
 spring.ai.openai.base-url=https://api.groq.com/openai
 ```

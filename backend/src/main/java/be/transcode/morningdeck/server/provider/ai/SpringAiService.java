@@ -20,8 +20,7 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.openai.OpenAiChatOptions;
-import org.springframework.ai.openai.api.ResponseFormat;
-import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.ai.openai.OpenAiChatModel.ResponseFormat;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.Resource;
@@ -44,8 +43,10 @@ import java.util.Set;
 @ConditionalOnProperty(prefix = "application.ai", name = "provider", havingValue = "openai")
 public class SpringAiService implements AiService {
 
-    private final ChatClient liteClient;
-    private final ChatClient heavyClient;
+    private final ChatClient chatClient;
+    private final String liteModel;
+    private final String heavyModel;
+    private final double temperature;
     private final ObjectMapper objectMapper;
 
     @Value("classpath:prompts/enrich.st")
@@ -67,21 +68,25 @@ public class SpringAiService implements AiService {
     private Resource reportEmailPromptResource;
 
     public SpringAiService(
-            @Qualifier("liteClient") ChatClient liteClient,
-            @Qualifier("heavyClient") ChatClient heavyClient,
+            ChatClient chatClient,
+            @Value("${application.ai.models.lite}") String liteModel,
+            @Value("${application.ai.models.heavy}") String heavyModel,
+            @Value("${application.ai.temperature}") double temperature,
             ObjectMapper objectMapper) {
-        this.liteClient = liteClient;
-        this.heavyClient = heavyClient;
+        this.chatClient = chatClient;
+        this.liteModel = liteModel;
+        this.heavyModel = heavyModel;
+        this.temperature = temperature;
         this.objectMapper = objectMapper;
     }
 
     /**
-     * Selects the appropriate ChatClient based on the feature's model tier.
+     * Selects the model based on the feature's model tier.
      */
-    private ChatClient getClient(AiFeature feature) {
+    private String getModel(AiFeature feature) {
         return switch (feature.getTier()) {
-            case LITE -> liteClient;
-            case HEAVY -> heavyClient;
+            case LITE -> liteModel;
+            case HEAVY -> heavyModel;
         };
     }
 
@@ -125,11 +130,11 @@ public class SpringAiService implements AiService {
     public AiCallResult<EnrichmentResult> enrichTracked(String title, String content) {
         log.debug("Enriching article: {}", title);
         try {
-            ChatResponse response = getClient(AiFeature.ENRICH).prompt()
+            ChatResponse response = chatClient.prompt()
                     .user(u -> u.text(loadPrompt(enrichPromptResource))
                             .param("title", title)
                             .param("content", truncate(content, 4000)))
-                    .options(jsonSchemaOptions(EnrichmentResult.class))
+                    .options(jsonSchemaOptions(AiFeature.ENRICH, EnrichmentResult.class))
                     .call()
                     .chatResponse();
 
@@ -144,12 +149,12 @@ public class SpringAiService implements AiService {
     public AiCallResult<ScoreResult> scoreTracked(String title, String summary, String briefingCriteria) {
         log.debug("Scoring article: {}", title);
         try {
-            ChatResponse response = getClient(AiFeature.SCORE).prompt()
+            ChatResponse response = chatClient.prompt()
                     .user(u -> u.text(loadPrompt(scoreRelevancePromptResource))
                             .param("title", title)
                             .param("summary", summary)
                             .param("briefingCriteria", briefingCriteria))
-                    .options(jsonSchemaOptions(ScoreResult.class))
+                    .options(jsonSchemaOptions(AiFeature.SCORE, ScoreResult.class))
                     .call()
                     .chatResponse();
 
@@ -165,12 +170,12 @@ public class SpringAiService implements AiService {
         log.debug("Enriching and scoring article: {}", title);
         try {
             String effectiveContent = buildEffectiveContent(content, webContent);
-            ChatResponse response = getClient(AiFeature.ENRICH_SCORE).prompt()
+            ChatResponse response = chatClient.prompt()
                     .user(u -> u.text(loadPrompt(enrichWithScorePromptResource))
                             .param("title", title)
                             .param("content", truncate(effectiveContent, 4000))
                             .param("briefingCriteria", briefingCriteria))
-                    .options(jsonSchemaOptions(EnrichmentWithScoreResult.class))
+                    .options(jsonSchemaOptions(AiFeature.ENRICH_SCORE, EnrichmentWithScoreResult.class))
                     .call()
                     .chatResponse();
 
@@ -185,11 +190,11 @@ public class SpringAiService implements AiService {
     public AiCallResult<List<ExtractedNewsItem>> extractFromEmailTracked(String subject, String content) {
         log.debug("Extracting news items from email: {}", subject);
         try {
-            ChatResponse response = getClient(AiFeature.EMAIL_EXTRACT).prompt()
+            ChatResponse response = chatClient.prompt()
                     .user(u -> u.text(loadPrompt(emailExtractPromptResource))
                             .param("subject", subject)
                             .param("content", truncate(content, 8000)))
-                    .options(jsonSchemaOptions(ExtractedNewsItemList.class))
+                    .options(jsonSchemaOptions(AiFeature.EMAIL_EXTRACT, ExtractedNewsItemList.class))
                     .call()
                     .chatResponse();
 
@@ -204,11 +209,11 @@ public class SpringAiService implements AiService {
     public AiCallResult<List<ExtractedWebItem>> extractFromWebTracked(String pageContent, String extractionPrompt) {
         log.debug("Extracting news items from web page with prompt: {}", truncate(extractionPrompt, 100));
         try {
-            ChatResponse response = getClient(AiFeature.WEB_EXTRACT).prompt()
+            ChatResponse response = chatClient.prompt()
                     .user(u -> u.text(loadPrompt(webExtractPromptResource))
                             .param("extractionPrompt", extractionPrompt)
                             .param("pageContent", truncate(pageContent, 100000)))
-                    .options(jsonSchemaOptions(ExtractedWebItemList.class))
+                    .options(jsonSchemaOptions(AiFeature.WEB_EXTRACT, ExtractedWebItemList.class))
                     .call()
                     .chatResponse();
 
@@ -223,12 +228,12 @@ public class SpringAiService implements AiService {
     public AiCallResult<ReportEmailContent> generateReportEmailContentTracked(String briefingName, String briefingDescription, String items) {
         log.debug("Generating email content for briefing: {}", briefingName);
         try {
-            ChatResponse response = getClient(AiFeature.REPORT_GEN).prompt()
+            ChatResponse response = chatClient.prompt()
                     .user(u -> u.text(loadPrompt(reportEmailPromptResource))
                             .param("briefingName", briefingName)
                             .param("briefingDescription", briefingDescription != null ? briefingDescription : "")
                             .param("items", truncate(items, 8000)))
-                    .options(jsonSchemaOptions(ReportEmailContent.class))
+                    .options(jsonSchemaOptions(AiFeature.REPORT_GEN, ReportEmailContent.class))
                     .call()
                     .chatResponse();
 
@@ -358,14 +363,16 @@ public class SpringAiService implements AiService {
 
     /**
      * Creates OpenAI chat options with JSON_SCHEMA response format.
+     * Must be complete: request options replace the ChatClient defaults, they are not merged.
      */
-    private OpenAiChatOptions jsonSchemaOptions(Class<?> type) {
+    private OpenAiChatOptions.Builder jsonSchemaOptions(AiFeature feature, Class<?> type) {
         return OpenAiChatOptions.builder()
+                .model(getModel(feature))
+                .temperature(temperature)
                 .responseFormat(ResponseFormat.builder()
                         .type(ResponseFormat.Type.JSON_SCHEMA)
                         .jsonSchema(generateJsonSchema(type))
-                        .build())
-                .build();
+                        .build());
     }
 
     /**

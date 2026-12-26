@@ -34,15 +34,17 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 ## Phase 3: Spring Boot 4.2
 
-- [ ] Boot 4.2.1, Spring AI 2.1.1, Spring Cloud AWS 4.2.2, springdoc 3.3.1, Testcontainers 2
-- [ ] Add the Flyway, Jackson 2 and webmvc-test starters
-- [ ] Apply the code changes listed in `design.md`
-- [ ] Normalise `OPENAI_BASE_URL`, with a unit test for all four documented providers
-- [ ] jjwt 0.13.0 and meilisearch-java 0.22.2
-- [ ] Compare JSON responses with the previous version, especially dates and nulls
-- [ ] **Gate:** all tests pass
-- [ ] **Gate:** start from an empty database and from a copy of an existing one
-- [ ] **Gate:** one real enrichment call, and SES, SQS and S3 checked in AWS
+- [x] Boot 4.2.1, Spring AI 2.1.1, Spring Cloud AWS 4.2.2, springdoc 3.3.1, Testcontainers 2
+- [x] Add the Flyway, Jackson 2 and webmvc-test starters
+- [x] Apply the code changes listed in `design.md`
+- [x] Normalise `OPENAI_BASE_URL`, with a unit test for all four documented providers
+- [x] jjwt 0.13.0 and meilisearch-java 0.22.2
+- [x] Compare JSON responses with the previous version, especially dates and nulls
+- [x] **Gate:** all tests pass
+- [x] **Gate:** start from an empty database and from a copy of an existing one
+- [x] **Gate:** enrichment and report generation checked against a stub LLM server
+- [ ] **Gate:** one enrichment call against the real LLM provider
+- [ ] **Gate:** SES, SQS and S3 checked in AWS
 
 ## Phase 4: Frontend security updates
 

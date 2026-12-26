@@ -33,7 +33,7 @@ mvn test -Dtest=UserIT#testRegister
 mvn verify
 
 # Skip tests
-mvn package -DskipTests
+mvn clean package -DskipTests
 ```
 
 ### Test Types

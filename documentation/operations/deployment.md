@@ -136,6 +136,13 @@ Recommended AWS architecture:
 
 ## Upgrade Notes
 
+### After 1.1.0: Spring Boot 4
+
+- **Build with `mvn clean package`** when running the JAR directly. A leftover `logback-spring.xml` in `target/classes` would end up in the JAR and disable all logging
+- `OPENAI_BASE_URL` values that already end with `/v1` (OpenRouter, Ollama) are now used as they are. Before, `/v1` was added twice
+- Custom configuration using `server.error.*`, `spring.jackson.*` or `spring.ai.openai.chat.options.*` must move to `spring.web.error.*`, `spring.jackson2.*` and `spring.ai.openai.chat.*`
+- The database schema does not change
+
 ### After 1.1.0: log fields
 
 Logs stay JSON with the same `timestamp`, `level`, `thread`, `logger`, `message` and `exception` fields. Request context fields moved from a nested `mdc` object to the top level, and `context` is gone.

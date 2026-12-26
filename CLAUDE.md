@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 Morning Deck is a full-stack application with:
-- **Backend**: Spring Boot 3 service (Java 21) - see `backend/CLAUDE.md` for details
+- **Backend**: Spring Boot 4 service (Java 21) - see `backend/CLAUDE.md` for details
 - **Frontend**: React + TypeScript with Vite - see `frontend/CLAUDE.md` for details
 
 ## Quick Start

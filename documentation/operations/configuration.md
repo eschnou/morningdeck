@@ -143,19 +143,23 @@ spring.ai.openai.api-key=${OPENAI_API_KEY}
 spring.ai.openai.base-url=${OPENAI_BASE_URL:https://api.openai.com}
 
 # Model for Spring AI calls
-spring.ai.openai.chat.options.model=${OPENAI_MODEL_LITE:gpt-4o-mini}
+spring.ai.openai.chat.model=${OPENAI_MODEL_LITE:gpt-4o-mini}
 
 # Model tiers for different tasks
 application.ai.models.lite=${OPENAI_MODEL_LITE:gpt-4o-mini}   # Summaries, categorization
 application.ai.models.heavy=${OPENAI_MODEL_HEAVY:gpt-4o}     # Briefing generation
 
-# Retry settings
-spring.ai.retry.max-attempts=3
-spring.ai.retry.backoff.initial-interval=2s
-spring.ai.retry.backoff.multiplier=2
+# Sampling temperature sent with every request
+application.ai.temperature=0.7
+
+# Timeout per attempt, and retries on rate limits, server errors and timeouts
+spring.ai.openai.timeout=${OPENAI_TIMEOUT:2m}
+spring.ai.openai.max-retries=3
 ```
 
 ### Alternative LLM Providers
+
+The base URL works with or without the trailing `/v1`: it is added when missing.
 
 ```bash
 # OpenAI (default)
@@ -367,6 +371,7 @@ Custom mappings:
 | `JWT_SECRET` | `spring.security.jwt.secret` |
 | `OPENAI_API_KEY` | `spring.ai.openai.api-key` |
 | `OPENAI_BASE_URL` | `spring.ai.openai.base-url` |
+| `OPENAI_TIMEOUT` | `spring.ai.openai.timeout` |
 | `OPENAI_MODEL_LITE` | `application.ai.models.lite` (and chat model) |
 | `OPENAI_MODEL_HEAVY` | `application.ai.models.heavy` |
 | `MEILISEARCH_ENABLED` | `meilisearch.enabled` |

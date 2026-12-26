@@ -134,7 +134,7 @@ npm run dev
 
 ### Tech Stack
 
-**Backend:** Spring Boot 3, Spring AI, PostgreSQL, Flyway, Meilisearch (optional)
+**Backend:** Spring Boot 4, Spring AI, PostgreSQL, Flyway, Meilisearch (optional)
 
 **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui
 

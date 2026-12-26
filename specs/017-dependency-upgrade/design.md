@@ -64,6 +64,15 @@ Decision: read `${JWT_SECRET}` with no default, pass it through both self-host c
 ### 5. Flyway needs its own starter
 In Boot 4, Flyway auto-configuration moved to `spring-boot-starter-flyway`. With only `flyway-core` on the classpath, migrations do not run.
 
+### 6. Found during implementation: silent behaviour changes
+Tests did not catch these. They came from running the old and new applications side by side:
+
+- **Spring AI request options replace the client defaults** instead of merging with them. The lite/heavy model choice and the temperature were dropped. Requests now carry complete options, covered by `SpringAiServiceTest`
+- **Spring AI no longer sends `temperature: 0.7`** by default. Now set through `application.ai.temperature`
+- **LLM calls now time out** after 60 seconds by default, and `spring.ai.retry.*` no longer applies. Set to 2 minutes with 3 retries, adjustable with `OPENAI_TIMEOUT`
+- **`server.error.*` was renamed** to `spring.web.error.*`. The old keys are ignored, so error responses lost their `message`
+- **The JAR grows from 121 MB to 222 MB**, mostly the OpenAI Java SDK (75 MB) that Spring AI 2 depends on
+
 ## Boot 4.2 code changes
 
 | Where | Change |

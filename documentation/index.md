@@ -61,7 +61,7 @@ How to contribute to the codebase.
 ### Backend
 
 - Java 21
-- Spring Boot 3
+- Spring Boot 4
 - Spring Data JPA / PostgreSQL
 - Spring Security + JWT
 - Flyway migrations

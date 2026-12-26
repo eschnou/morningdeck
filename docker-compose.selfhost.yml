@@ -65,6 +65,7 @@ services:
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com}
       OPENAI_MODEL_LITE: ${OPENAI_MODEL_LITE:-gpt-4o-mini}
       OPENAI_MODEL_HEAVY: ${OPENAI_MODEL_HEAVY:-gpt-4o}
+      OPENAI_TIMEOUT: ${OPENAI_TIMEOUT:-2m}
 
       # Optional: Meilisearch (search feature)
       MEILISEARCH_ENABLED: ${MEILISEARCH_ENABLED:-false}

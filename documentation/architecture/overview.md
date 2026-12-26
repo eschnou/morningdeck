@@ -15,7 +15,7 @@ Morning Deck is a full-stack application for generating personalized daily news 
                                       ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                          Backend (Spring Boot)                               │
-│                     Java 21 + Spring Boot 3 + Maven                         │
+│                     Java 21 + Spring Boot 4 + Maven                         │
 │                              Port 3000                                       │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
@@ -171,7 +171,7 @@ Service/Repository (persist results)
 
 | Component | Technology |
 |-----------|------------|
-| Framework | Spring Boot 3 |
+| Framework | Spring Boot 4 |
 | Language | Java 21 |
 | Build | Maven |
 | ORM | Spring Data JPA / Hibernate |

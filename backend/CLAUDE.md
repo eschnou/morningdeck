@@ -1,12 +1,12 @@
 # Backend - Spring Boot Service
 
-Spring Boot 3 backend (Java 21) with Maven. For project-wide context, see root `CLAUDE.md`.
+Spring Boot 4 backend (Java 21) with Maven. For project-wide context, see root `CLAUDE.md`.
 
 ## Commands
 
 ```bash
 mvn clean compile                    # Compile sources
-mvn clean package                    # Build JAR
+mvn clean package                    # Build JAR (always clean: stale files in target/ end up in the JAR)
 mvn spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=local"  # Run locally (port 3000)
 mvn test                             # Unit tests
 mvn test -Dtest=UserIT               # Single test class
