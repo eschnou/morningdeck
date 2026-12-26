@@ -114,11 +114,24 @@ Containers start automatically and are shared across tests.
 
 Integration tests use the `test` profile. `TestcontainersConfiguration` starts one shared PostgreSQL container and applies the Flyway migrations, so Docker must be running.
 
+### Frontend Smoke Tests
+
+**Files:** `frontend/e2e/`, `frontend/playwright.config.ts`
+
+Playwright tests cover sign in, creating a brief, adding a source, reading an item, reordering briefs, and the remaining pages. They run against the production build with the API mocked in the browser (`mock-api.ts`), so no backend is needed. Any error logged by the page fails the test.
+
+```bash
+cd frontend
+npx playwright install chromium            # once
+npm run test:e2e
+PLAYWRIGHT_CHANNEL=chrome npm run test:e2e # or use the installed Chrome
+```
+
 ### Continuous Integration
 
 **File:** `.github/workflows/ci.yml`
 
-Every pull request runs `mvn verify` for the backend, and lint, typecheck and build for the frontend.
+Every pull request runs `mvn verify` for the backend, and lint, typecheck, build and smoke tests for the frontend.
 
 ### Mocking External Services
 

@@ -48,13 +48,13 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 ## Phase 4: Frontend security updates
 
-- [ ] In-range updates (`npm update`)
-- [ ] Vite 8 with `@vitejs/plugin-react-swc` 4
-- [ ] React Router 7
-- [ ] Zod 4: replace `error.errors` with `error.issues` in 7 files
-- [ ] Remove `lovable-tagger` if Lovable is no longer used
-- [ ] Add a small Playwright smoke test: login, create brief, add source, read item, settings
-- [ ] **Gate:** no high or critical `npm audit` findings, and the smoke test passes
+- [x] In-range updates (`npm update`)
+- [x] Vite 8 with `@vitejs/plugin-react-swc` 4
+- [x] React Router 7
+- [x] Zod 4: replace `error.errors` with `error.issues` in 7 files
+- [ ] Remove `lovable-tagger` if Lovable is no longer used (kept: owner's call, it works with Vite 8)
+- [x] Add a small Playwright smoke test: login, create brief, add source, read item, settings
+- [x] **Gate:** no high or critical `npm audit` findings, and the smoke test passes
 
 ## Phase 5: React 19
 

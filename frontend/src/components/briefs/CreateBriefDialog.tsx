@@ -112,7 +112,7 @@ export function CreateBriefDialog({ open, onOpenChange, onSuccess }: CreateBrief
     } catch (error: unknown) {
       if (error instanceof z.ZodError) {
         const fieldErrors: Record<string, string> = {};
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           if (err.path[0]) {
             fieldErrors[err.path[0].toString()] = err.message;
           }

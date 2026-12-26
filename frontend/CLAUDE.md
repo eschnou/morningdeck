@@ -10,6 +10,7 @@ npm run build    # Production build
 npm run lint     # Run ESLint
 npm run typecheck  # Run the TypeScript compiler (the build does not check types)
 npm run preview  # Preview production build locally
+npm run test:e2e # Browser smoke tests, with a mocked API (e2e/)
 ```
 
 ## Architecture
