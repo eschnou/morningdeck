@@ -56,6 +56,9 @@ services:
       APP_URL: ${APP_URL:-http://localhost:8080}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8080}
 
+      # Security: signs login tokens, must be unique to this installation
+      JWT_SECRET: ${JWT_SECRET:?Please set JWT_SECRET in .env file (generate with openssl rand -base64 32)}
+
       # OpenAI / LLM Configuration
       # Supports OpenAI, OpenRouter, Ollama, or any OpenAI-compatible API
       OPENAI_API_KEY: ${OPENAI_API_KEY:-your-api-key-here}

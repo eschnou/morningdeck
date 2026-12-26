@@ -77,11 +77,11 @@ public String generateToken(Map<String, Object> extraClaims, UserDetails userDet
 ### Configuration
 
 ```properties
-# JWT secret (base64-encoded)
+# JWT secret (base64-encoded, 256-bit minimum). Required: startup fails without it
 spring.security.jwt.secret=${JWT_SECRET}
 
 # Token expiration (milliseconds)
-spring.security.jwt.expiration=86400000  # 24 hours
+spring.security.jwt.expiration=604800000  # 7 days
 ```
 
 ## Authentication Filter
@@ -281,7 +281,7 @@ Prevents caching of authenticated responses.
 ```properties
 # JWT
 spring.security.jwt.secret=${JWT_SECRET}
-spring.security.jwt.expiration=86400000
+spring.security.jwt.expiration=604800000
 
 # CORS
 application.cors.allowed-origins=https://yourapp.com

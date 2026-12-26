@@ -4,6 +4,9 @@ OPENAI_API_KEY=sk-***
 # The following is required if OpenGPA is behind a proxy/alb serving https
 SERVER_FORWARDHEADERSSTRATEGY=native
 
+# Signs login tokens. Generate with: openssl rand -base64 32
+JWT_SECRET=
+
 # Domains
 APP_DOMAIN=morningdeck.com
 APP_URL=https://morningdeck.com

@@ -134,6 +134,16 @@ Recommended AWS architecture:
 | Meilisearch Cloud | Search | Optional |
 | X-Ray | Distributed tracing | Optional |
 
+## Upgrade Notes
+
+### After 1.1.0: `JWT_SECRET` is required
+
+Earlier versions documented `JWT_SECRET` but did not read it, and signed login tokens with a default key that is public. The application now refuses to start without a unique key.
+
+1. Add a key to `.env` (Docker) or `/etc/default/morningdeck` (systemd): `echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env`
+2. Quick-start users: download the new `docker-compose.quickstart.yml`, which passes the variable through
+3. Restart. All users have to log in again
+
 ## Environment Variables
 
 ### Required
@@ -145,6 +155,7 @@ SPRING_DATASOURCE_USERNAME=username
 SPRING_DATASOURCE_PASSWORD=password
 
 # Security
+# Required. Generate with: openssl rand -base64 32
 JWT_SECRET=base64-encoded-256-bit-secret
 
 # AI

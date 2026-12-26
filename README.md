@@ -27,6 +27,7 @@ curl -O https://raw.githubusercontent.com/eschnou/morningdeck/main/docker-compos
 
 # 2. Create your .env file with your OpenAI key
 echo "OPENAI_API_KEY=your-key-here" > .env
+echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env
 
 # 3. Start the stack
 docker compose -f docker-compose.quickstart.yml up -d
@@ -56,6 +57,9 @@ All settings are in `.env`. The essential ones:
 ```bash
 # Required: Your OpenAI API key
 OPENAI_API_KEY=sk-...
+
+# Required: signs login tokens. Generate with: openssl rand -base64 32
+JWT_SECRET=
 
 # Optional: Use alternative LLM providers
 OPENAI_BASE_URL=https://api.openai.com    # Default

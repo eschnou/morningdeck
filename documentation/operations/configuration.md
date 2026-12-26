@@ -56,11 +56,11 @@ Environment variables:
 ### JWT Settings
 
 ```properties
-# Secret key (base64-encoded, 256-bit minimum)
+# Secret key (base64-encoded, 256-bit minimum). Required: the application refuses to start without it.
 spring.security.jwt.secret=${JWT_SECRET}
 
 # Token expiration (milliseconds)
-spring.security.jwt.expiration=86400000  # 24 hours
+spring.security.jwt.expiration=604800000  # 7 days
 ```
 
 ### CORS Settings

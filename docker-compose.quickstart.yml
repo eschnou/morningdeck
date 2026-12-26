@@ -3,6 +3,7 @@
 # Usage:
 #   curl -O https://raw.githubusercontent.com/eschnou/morningdeck/main/docker-compose.quickstart.yml
 #   echo "OPENAI_API_KEY=your-key-here" > .env
+#   echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env
 #   docker compose -f docker-compose.quickstart.yml up -d
 #
 # Then visit http://localhost:8080
@@ -37,6 +38,7 @@ services:
       APP_DOMAIN: localhost:8080
       APP_URL: http://localhost:8080
       CORS_ALLOWED_ORIGINS: http://localhost:8080
+      JWT_SECRET: ${JWT_SECRET:?Please set JWT_SECRET in .env file (generate with openssl rand -base64 32)}
       OPENAI_API_KEY: ${OPENAI_API_KEY:?Please set OPENAI_API_KEY in .env file}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com}
       OPENAI_MODEL_LITE: ${OPENAI_MODEL_LITE:-gpt-4o-mini}
