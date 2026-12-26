@@ -94,7 +94,7 @@ the [Spring AI documentation](https://docs.spring.io/spring-ai/reference/api/cha
 ### Prerequisites
 
 - Java 21
-- Node.js 20+
+- Node.js 22.12+
 - Docker & Docker Compose
 - Maven
 

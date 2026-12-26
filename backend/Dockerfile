@@ -23,15 +23,13 @@ FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-# Create directories for logs and files
-RUN mkdir -p /app/logs /app/files
+# Run as a non-root user that owns the log and file directories
+RUN groupadd -r appuser && useradd -r -g appuser appuser \
+  && mkdir -p /app/logs /app/files && chown -R appuser:appuser /app
 
 # Copy the built JAR from builder
-COPY --from=builder /app/target/*.jar app.jar
+COPY --from=builder --chown=appuser:appuser /app/target/*.jar app.jar
 
-# Create non-root user for security
-RUN groupadd -r appuser && useradd -r -g appuser appuser
-RUN chown -R appuser:appuser /app
 USER appuser
 
 # Expose port

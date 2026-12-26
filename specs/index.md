@@ -23,4 +23,4 @@
 | 014 | [email-verification](./014-email-verification/) | Email verification for new registrations | |
 | 015 | [private-beta](./015-private-beta/) | Invite-code gated registration | |
 | 016 | [admin-dashboard](./016-admin-dashboard/) | Admin panel for user and system management | |
-| 017 | [dependency-upgrade](./017-dependency-upgrade/) | Upgrade to Spring Boot 4.2, React 19 and supported libraries | Planned |
+| 017 | [dependency-upgrade](./017-dependency-upgrade/) | Upgrade to Spring Boot 4.2, React 19 and supported libraries | In Progress |

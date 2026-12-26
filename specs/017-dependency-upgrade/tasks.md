@@ -67,11 +67,12 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 ## Phase 6: Images, automation and docs
 
-- [ ] Node 26 in `frontend/Dockerfile`; pin the nginx version
-- [ ] Update GitHub Actions versions
-- [ ] Enable Dependabot or Renovate for Maven, npm, Docker and Actions, with minor updates grouped
-- [ ] Build both images and test the self-host compose file with an existing `.env`
-- [ ] Update version mentions in `README.md`, `documentation/` and the `CLAUDE.md` files, and correct the claim that tests use H2 (they use Testcontainers)
+- [x] Node 26 in `frontend/Dockerfile`; pin the nginx version
+- [x] Update GitHub Actions versions
+- [x] Enable Dependabot or Renovate for Maven, npm, Docker and Actions, with minor updates grouped
+- [x] Build both images and test the self-host compose file with an existing `.env` (plus `JWT_SECRET`): register, create a brief, add a feed, read a scored item and a report in the browser, with a stubbed LLM
+- [x] Fix the frontend healthcheck, which tried IPv6 and always reported unhealthy
+- [x] Update version mentions in `README.md`, `documentation/` and the `CLAUDE.md` files, and correct the claim that tests use H2 (they use Testcontainers)
 - [ ] Publish a new version, then move `latest`
 
 ## Follow-ups (separate specs)

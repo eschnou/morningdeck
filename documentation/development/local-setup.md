@@ -8,7 +8,7 @@ This guide covers setting up a local development environment for Morning Deck.
 |------|---------|---------|
 | Java | 21+ | Backend runtime |
 | Maven | 3.9+ | Backend build |
-| Node.js | 18+ | Frontend runtime |
+| Node.js | 22.12+ | Frontend runtime |
 | npm | 9+ | Frontend packages |
 | Docker | 24+ | Local services |
 

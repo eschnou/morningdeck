@@ -155,6 +155,10 @@ Earlier versions documented `JWT_SECRET` but did not read it, and signed login t
 2. Quick-start users: download the new `docker-compose.quickstart.yml`, which passes the variable through
 3. Restart. All users have to log in again
 
+### After 1.1.0: frontend healthcheck
+
+The frontend container now reports healthy. Its check used `localhost`, which resolves to IPv6 in the container, while nginx listens on IPv4.
+
 ## Environment Variables
 
 ### Required
