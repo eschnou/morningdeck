@@ -74,7 +74,6 @@ How to contribute to the codebase.
 - Vite
 - Tailwind CSS
 - shadcn/ui
-- React Query
 
 ### Infrastructure
 

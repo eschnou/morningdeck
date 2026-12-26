@@ -8,6 +8,7 @@ React SPA with TypeScript, Vite, Tailwind CSS, and shadcn/ui. For project-wide c
 npm run dev      # Start dev server with hot reload (port 5173)
 npm run build    # Production build
 npm run lint     # Run ESLint
+npm run typecheck  # Run the TypeScript compiler (the build does not check types)
 npm run preview  # Preview production build locally
 ```
 

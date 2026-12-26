@@ -110,9 +110,15 @@ Containers start automatically and are shared across tests.
 
 ### Test Configuration
 
-**File:** `backend/src/test/resources/application.properties`
+**File:** `backend/src/test/resources/application-test.properties`
 
-Tests use H2 in-memory database by default (faster than Testcontainers for simple tests).
+Integration tests use the `test` profile. `TestcontainersConfiguration` starts one shared PostgreSQL container and applies the Flyway migrations, so Docker must be running.
+
+### Continuous Integration
+
+**File:** `.github/workflows/ci.yml`
+
+Every pull request runs `mvn verify` for the backend, and lint, typecheck and build for the frontend.
 
 ### Mocking External Services
 

@@ -4,22 +4,23 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 ## Phase 0: JWT secret (ship on its own, first)
 
-- [ ] Read `spring.security.jwt.secret` from `${JWT_SECRET}`, with no default
-- [ ] Fail startup with a clear message when it is missing
-- [ ] Add `JWT_SECRET` to both self-host compose files and `.env.selfhost.example`, with a generation command
-- [ ] Release note: new required variable, users must log in again
+- [x] Read `spring.security.jwt.secret` from `${JWT_SECRET}`, with no default
+- [x] Fail startup with a clear message when it is missing
+- [x] Add `JWT_SECRET` to both self-host compose files and `.env.selfhost.example`, with a generation command
+- [x] Upgrade note in `deployment.md`: new required variable, users must log in again
 
 ## Phase 1: Trustworthy baseline
 
-- [ ] Replace the `spring-cloud-aws` BOM with `spring-cloud-aws-dependencies`
-- [ ] Bump Testcontainers to 1.21.4
-- [ ] Remove unused Maven dependencies and both extra repositories
-- [ ] Remove unused npm packages, unused UI components, `bun.lockb` and the root `Dockerfile`
-- [ ] Fix adding a source from `/sources`: `AddSourceDialog` sends no `briefingId` there and the backend rejects it. Let the user pick a brief. This is also the one type error
-- [ ] Fix the 4 lint errors
-- [ ] Add a `typecheck` script to `frontend/package.json`
-- [ ] Add a CI workflow: `mvn verify`, plus frontend lint, typecheck and build
-- [ ] **Gate:** 353 backend tests pass locally and in CI
+- [x] Replace the `spring-cloud-aws` BOM with `spring-cloud-aws-dependencies`
+- [x] Bump Testcontainers to 1.21.4
+- [x] Remove unused Maven dependencies and both extra repositories
+- [x] Remove unused npm packages, unused UI components, `bun.lockb` and the root `Dockerfile`
+- [x] Fix adding a source from `/sources`: `AddSourceDialog` sends no `briefingId` there and the backend rejects it. Let the user pick a brief. This is also the one type error
+- [x] Fix the 4 lint errors
+- [x] Add a `typecheck` script to `frontend/package.json`
+- [x] Add a CI workflow: `mvn verify`, plus frontend lint, typecheck and build
+- [x] **Gate:** all backend tests pass locally
+- [ ] **Gate:** CI is green (needs the branches to be pushed)
 
 ## Phase 2: Spring Boot 3.5 (stepping stone, do not release)
 

@@ -136,7 +136,7 @@ npm run dev
 
 **Backend:** Spring Boot 3, Spring AI, PostgreSQL, Flyway, Meilisearch (optional)
 
-**Frontend:** React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Query
+**Frontend:** React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui
 
 ## Community
 

@@ -74,7 +74,7 @@ src/main/java/
 
 ### Key Integrations
 
-- **Database**: PostgreSQL (production), H2 (tests)
+- **Database**: PostgreSQL (tests use a Testcontainers instance)
 - **Migrations**: Flyway (`src/main/resources/db/migrations/`)
   - **NEVER modify a migration file that has been committed** - Flyway uses checksums to validate migrations; any change (even comments) will cause startup failures on databases where the migration was already applied
   - To fix a committed migration, create a new migration file instead
@@ -105,7 +105,7 @@ MEILISEARCH_API_KEY=your-secure-key
 ## Testing
 
 - Integration tests use suffix `IT.java` (e.g., `UserIT.java`)
-- Tests run against H2 in-memory with Flyway migrations
+- Integration tests run against PostgreSQL in Testcontainers with Flyway migrations (Docker required)
 - Tests are transactional for isolation
 - Use JUnit 5 and Mockito
 

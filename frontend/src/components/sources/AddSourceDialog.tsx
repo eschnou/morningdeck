@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Dialog,
@@ -11,12 +11,19 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Loader2, Rss, Mail, Globe, MessageSquare } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/hooks/use-toast';
 import { apiClient } from '@/lib/api';
 import { z } from 'zod';
-import type { SourceDTO, SourceType } from '@/types';
+import type { DayBriefDTO, SourceDTO, SourceType } from '@/types';
 
 interface AddSourceDialogProps {
   open: boolean;
@@ -60,10 +67,44 @@ export function AddSourceDialog({ open, onOpenChange, briefingId, onSuccess }: A
     subreddit: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Every source belongs to a brief: without a preset one, the user has to pick it
+  const [briefs, setBriefs] = useState<DayBriefDTO[] | null>(null);
+  const [selectedBriefId, setSelectedBriefId] = useState('');
+
+  useEffect(() => {
+    if (!open || briefingId) return;
+
+    let isCurrent = true;
+    setBriefs(null);
+    apiClient
+      .getDayBriefs(0, 100)
+      .then(({ content }) => {
+        if (!isCurrent) return;
+        setBriefs(content);
+        setSelectedBriefId(content.length === 1 ? content[0].id : '');
+      })
+      .catch((error: unknown) => {
+        if (!isCurrent) return;
+        toast({
+          title: 'Failed to load briefs',
+          description: error instanceof Error ? error.message : 'An error occurred',
+          variant: 'destructive',
+        });
+      });
+    return () => {
+      isCurrent = false;
+    };
+  }, [open, briefingId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
+
+    const targetBriefId = briefingId ?? selectedBriefId;
+    if (!targetBriefId) {
+      setErrors({ brief: 'Please choose a brief' });
+      return;
+    }
 
     try {
       // Validate based on source type
@@ -108,9 +149,7 @@ export function AddSourceDialog({ open, onOpenChange, briefingId, onSuccess }: A
         extractionPrompt: sourceType === 'WEB' ? formData.extractionPrompt : undefined,
       };
 
-      const source = briefingId
-        ? await apiClient.createBriefingSource(briefingId, sourceData)
-        : await apiClient.createSource(sourceData);
+      const source = await apiClient.createBriefingSource(targetBriefId, sourceData);
 
       toast({
         title: 'Source added',
@@ -168,6 +207,36 @@ export function AddSourceDialog({ open, onOpenChange, briefingId, onSuccess }: A
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <div className="space-y-4 py-4">
+            {!briefingId && (
+              <div className="space-y-2">
+                <Label htmlFor="brief">Brief *</Label>
+                <Select
+                  value={selectedBriefId}
+                  onValueChange={setSelectedBriefId}
+                  disabled={isLoading || !briefs?.length}
+                >
+                  <SelectTrigger id="brief" className={errors.brief ? 'border-destructive' : ''}>
+                    <SelectValue placeholder="Choose a brief" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {briefs?.map((brief) => (
+                      <SelectItem key={brief.id} value={brief.id}>
+                        {brief.title}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {errors.brief && (
+                  <p className="text-sm text-destructive">{errors.brief}</p>
+                )}
+                {briefs?.length === 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    Create a brief first: every source belongs to one.
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="space-y-2">
               <Label>Source Type</Label>
               <div className="grid grid-cols-2 gap-2">
