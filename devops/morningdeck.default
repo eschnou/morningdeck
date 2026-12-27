@@ -21,6 +21,8 @@ DB_PASSWORD=changeme
 EMAIL_DOMAIN=inbound.morningdeck.com
 EMAIL_SQS_QUEUE_NAME=morningdeck-prod-email-inbox
 EMAIL_S3_BUCKET_NAME=morningdeck-prod-email
+# Bucket for uploaded files. The application does not start without it
+S3_FILES_BUCKET=morningdeck-prod-files
 REDDIT_CLIENT_ID=client_id
 REDDIT_CLIENT_SECRET=secret
 

@@ -44,7 +44,7 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 - [x] **Gate:** start from an empty database and from a copy of an existing one
 - [x] **Gate:** enrichment and report generation checked against a stub LLM server
 - [ ] **Gate:** one enrichment call against the real LLM provider
-- [ ] **Gate:** SES, SQS and S3 checked in AWS
+- [ ] **Gate:** SES, SQS and S3 checked in AWS (done locally with the systemd configuration, an instance role and emulated services: verification email sent, newsletter received and imported)
 
 ## Phase 4: Frontend security updates
 
@@ -77,6 +77,7 @@ Each phase is one pull request unless noted. Phases 2-3 (backend) and 4-5 (front
 
 ## Follow-ups (separate specs)
 
+- [ ] Rename `SERVER_FORWARDHEADERSSTRATEGY`: still works, but deprecated since Spring Boot 4.2
 - [ ] Native Jackson 3, replacing `jackson-module-jsonSchema`
 - [ ] `RestTemplate` to `RestClient`
 - [ ] Tailwind 4 and TypeScript 7

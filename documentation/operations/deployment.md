@@ -136,6 +136,14 @@ Recommended AWS architecture:
 
 ## Upgrade Notes
 
+### After 1.1.0: systemd deployments
+
+`devops/morningdeck.sh` starts whichever version is in `backend/target`, so it no longer changes with each release. It needs exactly one JAR there, which `mvn clean package` ensures. The unit file is unchanged.
+
+1. Set `JWT_SECRET` in `/etc/default/morningdeck` (see below)
+2. Update the code, then build with `cd backend && mvn clean package`
+3. `sudo systemctl restart morningdeck`
+
 ### After 1.1.0: Spring Boot 4
 
 - **Build with `mvn clean package`** when running the JAR directly. A leftover `logback-spring.xml` in `target/classes` would end up in the JAR and disable all logging
