@@ -209,7 +209,7 @@ application.storage.provider=local
 application.storage.local.path=./uploads
 
 # S3 configuration
-application.storage.s3.bucket-name=morningdeck-storage
+application.storage.s3.bucket=morningdeck-storage
 application.storage.s3.region=us-east-1
 ```
 
