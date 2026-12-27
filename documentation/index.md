@@ -35,6 +35,7 @@ How the system is built - technical design and patterns.
 | [Security](./architecture/security.md) | JWT authentication, Spring Security, CORS |
 | [Email Infrastructure](./architecture/email-infrastructure.md) | Sending (SES/SMTP) and receiving (SQS/IMAP) |
 | [Search](./architecture/search.md) | Meilisearch integration and fallback |
+| [MCP Server](./architecture/mcp-server.md) | Read-only access for AI agents, with OAuth |
 
 ### Operations
 

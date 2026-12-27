@@ -124,7 +124,7 @@ export interface MockApi {
 }
 
 /** Serves the REST API from memory, so the tests need no backend. */
-export async function mockApi(target: Page, { briefs = [makeBrief()], selfHosted = false } = {}): Promise<MockApi> {
+export async function mockApi(target: Page, { briefs = [makeBrief()], selfHosted = false, mcpEnabled = false } = {}): Promise<MockApi> {
   const api: MockApi = { briefs, writes: [] };
 
   await target.route('**/api/**', async (route: Route) => {
@@ -136,13 +136,20 @@ export async function mockApi(target: Page, { briefs = [makeBrief()], selfHosted
 
     if (request.method() !== 'GET') api.writes.push({ request: key, body });
 
-    if (key === 'GET /public/config') return json({ emailVerificationEnabled: false, selfHostedMode: selfHosted });
+    if (key === 'GET /public/config') return json({ emailVerificationEnabled: false, selfHostedMode: selfHosted, mcpEnabled });
     if (key === 'POST /auth/login') {
       return body.password === 'correct-password'
         ? json({ token: 'test-token', user })
         : json({ status: 401, message: 'Invalid username or password' }, 401);
     }
     if (key === 'GET /users/me') return json(user);
+    if (key === 'GET /users/me/connected-apps') {
+      return json({
+        mcpUrl: 'https://api.example.com/mcp',
+        apps: [{ id: 'app-1', name: 'Claude (claude.ai)', connectedAt: NOW, lastUsedAt: NOW }],
+      });
+    }
+    if (key === 'DELETE /users/me/connected-apps/app-1') return route.fulfill({ status: 204 });
     if (key === 'GET /subscription') return json(subscription);
     if (key === 'GET /waitlist/stats') return json({ count: 12 });
     if (key === 'GET /admin/users') return json(page([adminUser]));

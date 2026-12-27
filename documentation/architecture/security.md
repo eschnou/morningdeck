@@ -141,6 +141,15 @@ spring.security.jwt.expiration=604800000  # 7 days
 
 Sessions are **stateless** - no server-side session storage. Authentication state is carried entirely in the JWT.
 
+### Other Filter Chains
+
+When the [MCP server](./mcp-server.md) is enabled, two more chains come first. They do not accept the JWT of the web app:
+
+| Order | Paths | Authentication |
+|-------|-------|----------------|
+| 1 | `/mcp`, `/.well-known/oauth-protected-resource/**` | MCP access token |
+| 2 | `/oauth2/**`, `/.well-known/**` | Login form with a session, for the sign-in and approval pages |
+
 ## Authorization
 
 ### Role-Based Access
@@ -174,7 +183,7 @@ Enabled via `@EnableMethodSecurity`:
 
 ## CORS Configuration
 
-**File:** `backend/src/main/java/be/transcode/morningdeck/server/config/SecurityConfig.java:84-110`
+**File:** `backend/src/main/java/be/transcode/morningdeck/server/config/SecurityConfig.java`
 
 ### Development Mode
 
@@ -308,4 +317,5 @@ application.email.verification.enabled=true
 ## Related Documentation
 
 - [Users](../domain/users.md) - User and role management
+- [MCP Server](./mcp-server.md) - Authorization of AI agents
 - [Configuration](../operations/configuration.md) - Security configuration options

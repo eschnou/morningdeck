@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { ConnectedAppsCard } from '@/components/settings/ConnectedAppsCard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -22,6 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useAuth } from '@/contexts/AuthContext';
+import { useConfig } from '@/contexts/ConfigContext';
 import { apiClient } from '@/lib/api';
 import { toast } from '@/hooks/use-toast';
 import { Loader2, Key, CreditCard, History } from 'lucide-react';
@@ -58,6 +60,7 @@ const LANGUAGES = [
 
 export default function Settings() {
   const { user, refreshUser } = useAuth();
+  const { config } = useConfig();
   const [isLoading, setIsLoading] = useState(false);
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null);
 
@@ -269,6 +272,8 @@ export default function Settings() {
               </div>
             </CardContent>
           </Card>
+
+          {config?.mcpEnabled && <ConnectedAppsCard />}
 
           {/* Billing Card */}
           <Card>

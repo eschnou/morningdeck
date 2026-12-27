@@ -147,3 +147,16 @@ test('shows reports, settings, admin and unknown pages', async ({ page }) => {
   await page.goto('/does-not-exist');
   await expect(page.getByText('404')).toBeVisible();
 });
+
+test('connects and disconnects apps', async ({ page }) => {
+  const api = await mockApi(page, { mcpEnabled: true });
+  await signIn(page);
+
+  await page.goto('/settings');
+  await expect(page.getByLabel('MCP server address')).toHaveValue('https://api.example.com/mcp');
+  await page.getByRole('button', { name: 'Disconnect Claude (claude.ai)' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Disconnect' }).click();
+
+  await expect(page.getByText('No app is connected.')).toBeVisible();
+  expect(api.writes.map((write) => write.request)).toEqual(['DELETE /users/me/connected-apps/app-1']);
+});

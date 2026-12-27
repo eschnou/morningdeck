@@ -15,6 +15,7 @@ content that matches your voice and style.
 - **Content creation** — Generate posts for LinkedIn, Twitter/X, blogs in your voice
 - **Writer profiles** — Define multiple voices for different platforms and contexts
 - **Full-text search** — Find anything you've ever read
+- **MCP server** — Let AI agents such as Claude search and read your news
 - **Self-hostable** — Own your data, use any OpenAI-compatible LLM
 
 ## Quick Start with Docker
@@ -69,6 +70,9 @@ OPENAI_BASE_URL=https://api.openai.com    # Default
 # Optional: Choose your models
 OPENAI_MODEL_LITE=gpt-4o-mini   # For summaries, categorization
 OPENAI_MODEL_HEAVY=gpt-4o       # For briefing generation
+
+# Optional: Let AI agents read your news, at APP_URL/mcp
+MCP_ENABLED=true
 ```
 
 See `.env.selfhost.example` for all available options.

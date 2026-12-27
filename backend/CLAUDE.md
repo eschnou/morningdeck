@@ -29,6 +29,7 @@ src/main/java/
 │   ├── search/     # Meilisearch integration (search, sync, indexing)
 │   └── exception/  # Custom exceptions and GlobalExceptionHandler
 ├── filter/         # HTTP filters (JWT, MDC, X-Ray)
+├── mcp/            # Read-only MCP server for AI agents, with its OAuth authorization server
 └── provider/       # External service integrations
     ├── emailsend/  # Email sending (AWS SES, SMTP)
     ├── emailreceive/ # Inbound email (IMAP, SQS)

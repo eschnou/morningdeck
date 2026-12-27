@@ -27,5 +27,7 @@ APPLICATION_STORAGE_PROVIDER=local
 REDDIT_CLIENT_ID=client_id
 REDDIT_CLIENT_SECRET=secret
 
-
-
+# MCP server: lets AI agents search and read the news of the users who connect them.
+# The address for agents is MCP_BASE_URL followed by /mcp
+MCP_ENABLED=true
+MCP_BASE_URL=https://api.morningdeck.com

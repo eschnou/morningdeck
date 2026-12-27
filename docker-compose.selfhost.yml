@@ -72,6 +72,10 @@ services:
       MEILISEARCH_HOST: ${MEILISEARCH_HOST:-http://meilisearch:7700}
       MEILISEARCH_API_KEY: ${MEILISEARCH_API_KEY:-}
 
+      # Optional: MCP server (read-only access for AI agents)
+      MCP_ENABLED: ${MCP_ENABLED:-false}
+      MCP_BASE_URL: ${MCP_BASE_URL:-${APP_URL:-http://localhost:8080}}
+
       # Optional: Reddit API (for Reddit feed sources)
       REDDIT_CLIENT_ID: ${REDDIT_CLIENT_ID:-}
       REDDIT_CLIENT_SECRET: ${REDDIT_CLIENT_SECRET:-}

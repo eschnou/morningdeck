@@ -14,4 +14,5 @@ import lombok.NoArgsConstructor;
 public class PublicConfigDTO {
     private boolean emailVerificationEnabled;
     private boolean selfHostedMode;
+    private boolean mcpEnabled;
 }

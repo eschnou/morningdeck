@@ -86,6 +86,8 @@ Content-Type: application/json
 | DELETE | `/users/me/avatar` | Delete avatar |
 | PUT | `/users/me/password` | Change password |
 | GET | `/users/{id}` | Get public profile |
+| GET | `/users/me/connected-apps` | MCP address and connected apps. Only when MCP is enabled |
+| DELETE | `/users/me/connected-apps/{id}` | Disconnect an app |
 
 ### Briefings (`/daybriefs/**`)
 
@@ -373,5 +375,6 @@ No explicit rate limiting is implemented. The system naturally throttles based o
 
 - [Local Setup](./local-setup.md) - Development environment
 - [Security](../architecture/security.md) - Authentication details
+- [MCP Server](../architecture/mcp-server.md) - Access for AI agents
 - [Users](../domain/users.md) - User management
 - [Briefings](../domain/briefings.md) - Briefing operations

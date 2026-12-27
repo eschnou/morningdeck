@@ -136,6 +136,15 @@ Recommended AWS architecture:
 
 ## Upgrade Notes
 
+### After 1.1.0: MCP server (optional)
+
+AI agents can read the news of the users who connect them, see [MCP Server](../architecture/mcp-server.md). It is off by default. To enable it:
+
+- **systemd**: add `MCP_ENABLED=true` and `MCP_BASE_URL=https://api.yourdomain.com` (the address of the backend) to `/etc/default/morningdeck`, then restart
+- **Docker**: set `MCP_ENABLED=true` in `.env`, with `APP_URL` set to the public address, then update both images: the nginx configuration of the frontend has new routes
+
+The migration `V4` adds three tables, whether or not MCP is enabled. Existing tables do not change.
+
 ### After 1.1.0: systemd deployments
 
 `devops/morningdeck.sh` starts whichever version is in `backend/target`, so it no longer changes with each release. It needs exactly one JAR there, which `mvn clean package` ensures. The unit file is unchanged.
@@ -201,6 +210,10 @@ AWS_SECRET_ACCESS_KEY=...
 MEILISEARCH_ENABLED=true
 MEILISEARCH_HOST=http://meilisearch:7700
 MEILISEARCH_API_KEY=master-key
+
+# MCP server (if enabled)
+MCP_ENABLED=true
+MCP_BASE_URL=https://api.yourdomain.com
 
 # Email receiving (if using SQS)
 APPLICATION_EMAIL_PROVIDER=sqs

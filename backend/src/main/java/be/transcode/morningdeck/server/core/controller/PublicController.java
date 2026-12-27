@@ -30,11 +30,15 @@ public class PublicController {
     @Value("${application.self-hosted-mode:false}")
     private boolean selfHostedMode;
 
+    @Value("${application.mcp.enabled:false}")
+    private boolean mcpEnabled;
+
     @GetMapping("/config")
     public PublicConfigDTO getPublicConfig() {
         return PublicConfigDTO.builder()
                 .emailVerificationEnabled(emailVerificationProperties.isEnabled())
                 .selfHostedMode(selfHostedMode)
+                .mcpEnabled(mcpEnabled)
                 .build();
     }
 

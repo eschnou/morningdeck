@@ -4,6 +4,7 @@ import be.transcode.morningdeck.server.filter.AwsXRayFilter;
 import be.transcode.morningdeck.server.filter.JwtAuthenticationFilter;
 import be.transcode.morningdeck.server.filter.MdcFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -79,6 +80,17 @@ public class SecurityConfig {
                 .addFilterBefore(awsXRayFilter, MdcFilter.class)
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
+    }
+
+    /**
+     * Keeps the filter out of the other filter chains: Spring Boot registers filter beans for all requests,
+     * and this one refuses any bearer token that is not a login token.
+     */
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(JwtAuthenticationFilter filter) {
+        FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
     }
 
     @Bean

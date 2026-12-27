@@ -17,6 +17,21 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000
 export interface PublicConfig {
   emailVerificationEnabled: boolean;
   selfHostedMode: boolean;
+  /** Absent from backends that predate the MCP server */
+  mcpEnabled?: boolean;
+}
+
+/** An app that can read the news of the user through MCP */
+export interface ConnectedApp {
+  id: string;
+  name: string;
+  connectedAt: string;
+  lastUsedAt: string;
+}
+
+export interface ConnectedApps {
+  mcpUrl: string;
+  apps: ConnectedApp[];
 }
 
 export interface RegisterRequest {
@@ -260,6 +275,14 @@ class ApiClient {
       method: 'PUT',
       body: JSON.stringify(data),
     });
+  }
+
+  async getConnectedApps(): Promise<ConnectedApps> {
+    return this.request('/users/me/connected-apps');
+  }
+
+  async disconnectApp(id: string): Promise<void> {
+    return this.request(`/users/me/connected-apps/${id}`, { method: 'DELETE' });
   }
 
   // Subscription endpoints

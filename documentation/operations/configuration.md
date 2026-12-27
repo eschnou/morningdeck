@@ -199,6 +199,18 @@ meilisearch.index-name=news_items
 
 When disabled, the system falls back to PostgreSQL LIKE queries.
 
+## MCP Server Configuration
+
+```properties
+# Read-only access for AI agents, see the MCP Server page
+application.mcp.enabled=false
+
+# Public address of the backend, without path
+application.mcp.base-url=https://api.yourdomain.com
+```
+
+See [MCP Server](../architecture/mcp-server.md) for how to connect agents.
+
 ## Storage Configuration
 
 ```properties
@@ -315,8 +327,8 @@ reddit.user-agent=Morning Deck/1.0
 # Server port
 server.port=3000
 
-# Request timeout
-server.servlet.session.timeout=30m
+# Sessions of the sign-in pages of the MCP server. The REST API has no sessions
+server.servlet.session.timeout=15m
 
 # Max upload size
 spring.servlet.multipart.max-file-size=10MB
@@ -377,6 +389,8 @@ Custom mappings:
 | `MEILISEARCH_ENABLED` | `meilisearch.enabled` |
 | `MEILISEARCH_HOST` | `meilisearch.host` |
 | `MEILISEARCH_API_KEY` | `meilisearch.api-key` |
+| `MCP_ENABLED` | `application.mcp.enabled` |
+| `MCP_BASE_URL` | `application.mcp.base-url` |
 
 ## Configuration Files
 
