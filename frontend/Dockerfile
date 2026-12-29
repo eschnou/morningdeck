@@ -21,7 +21,7 @@ ARG VITE_REQUIRE_INVITE_CODE=false
 RUN npm run build
 
 # Production stage
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 
 # Copy built assets from builder
 COPY --from=builder /app/dist /usr/share/nginx/html
